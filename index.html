@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CardClash — Card Matching Game</title>
+  <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body>
+
+  <!-- HOME PAGE -->
+  <div id="homePage" class="centered">
+    <div class="card" role="main" aria-labelledby="gameTitle">
+      <h1 id="gameTitle">🤗Hello Guys! Welcome to my CardClash Game🤗</h1>
+
+      <div class="input-row">
+        <label for="p1">Player 1:</label>
+        <input id="p1" type="text" placeholder="Enter Name of Player 1" >
+      </div>
+
+      <div class="input-row">
+        <label for="p2">Player 2:</label>
+        <input id="p2" type="text" placeholder="Enter Name of Player 1" >
+      </div>
+
+      <p style="text-align:center;color:#cfcfcf;margin-top:10px">It's a Fun Game. Read the rules carefully before start
+        the game.</p>
+
+      <div class="rules" aria-live="polite">
+        <h3 style="text-align:center;margin-top:0">📜Rules of the Game📜</h3>
+        <ol>
+          <li>Each player flips 2 cards on their turn.</li> 
+          <ul style="list-style-type: disc;  "><li>If both cards have the same image → the player earns 1 point and gets another turn.</li>
+          <li>If the cards are different → they will be covered again and the turn passes to the next player.</li></ul> 
+          <li>The player with the highest score will be declared the winner.</li>
+          <li>If both players have the same score, the match will end in a Draw.</li>
+          <li>The game ends when all cards are matched.</li>
+        </ol>
+      </div>
+
+      <button id="startGameBtn" class="start-btn" aria-label="Start Game">Start Game</button>
+    </div>
+  </div>
+
+  <!-- GAME PAGE -->
+  <div id="gamePage" class="centered" style="display:none; padding:32px 0;">
+    <div class="game-wrap">
+      <div class="left-panel">
+        <div class="head-small">Enjoy your Game!!!</div>
+        <div id="board" class="board" aria-live="polite"></div>
+      </div>
+
+      <div class="right-panel">
+        <div class="score-header">Scoreboard</div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="flex:1;text-align:center">
+            <div id="name1" class="player-name active-name">Player 1</div>
+            <div id="score1" class="score-big">0</div>
+          </div>
+          <div style="width:12px"></div>
+          <div style="flex:1;text-align:center">
+            <div id="name2" class="player-name">Player 2</div>
+            <div id="score2" class="score-big">0</div>
+          </div>
+        </div>
+
+        <table class="score-table" aria-label="Match log">
+          <thead>
+            <tr>
+              <th>Player 1</th>
+              <th>Player 2</th>
+            </tr>
+          </thead>
+          <tbody id="matchLog">
+            <!-- 8 rows expected -->
+          </tbody>
+        </table>
+
+        <div class="buttons">
+          <button id="restartBtn" class="small-btn">Restart</button>
+          <button id="newGameBtnPanel" class="small-btn">New Game</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Winner Overlay -->
+  <div id="winnerOverlay" class="overlay" style="display:none;">
+    <canvas id="confettiCanvas"></canvas>
+    <div class="panel star-panel" role="dialog" aria-modal="true">
+      <div style="text-align:center;color:var(--line);padding:18px;">
+        <h2 id="winnerText">Congratulations Player 1!</h2>
+        <p id="winnerSub">You Won the Match...</p>
+        <button id="newMatchBtn" class="overlay-btn">New Match</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tie Overlay -->
+  <div id="tieOverlay" class="overlay" style="display:none;">
+    <div class="panel circle-panel" role="dialog" aria-modal="true">
+      <div style="text-align:center;color:var(--line);padding:18px;">
+        <h2>It's Tie ....</h2>
+        <button id="tieNewBtn" class="overlay-btn">Let's Play a New Game</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+  
+</body>
+
+</html>
